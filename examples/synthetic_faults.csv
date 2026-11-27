@@ -1,0 +1,10 @@
+rule_type,column,first_row,rows,note
+static limit,ME FO FLOW,1670,150,invalid code of the fuel-flow meter
+static limit,HEADING,3337,20,heading outside 0 to 360 deg
+spike,FWD DRAFT,2467,25,one-minute jump of 3 m
+rate of change,SPEED(SOG),2572,15,one-minute jump of 6 knots
+freezing,SPEED(STW),4520,183,speed log reads 0.0 knots for 183 minutes underway
+freezing,WIND ANGLE(R),14700,240,wind angle repeats one value for 240 minutes
+relation,ME FO FLOW,41760,8640,fuel flow scaled by 1.9 for six days
+relation,TRIM,24580,300,trim differs from the draught difference by 2.5 m
+relation,SPEED(STW),35060,90,STW differs from SOG by 8 knots for 90 minutes
