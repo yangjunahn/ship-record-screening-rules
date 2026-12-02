@@ -28,7 +28,7 @@ The rules belong to five types, and every flagged cell carries one bit per type:
 | `code/plot_flags.py` | Draws every variable of a record against time with the readings flagged by each rule type in a separate colour, and writes the flag counts per variable |
 | `examples/make_synthetic_record.py` | Writes a synthetic record with injected faults of each rule type, to try the code without the proprietary records |
 | `examples/synthetic_*.png`, `examples/synthetic_*.csv` | Output of the three commands below on the synthetic record |
-| `docs/rules_table_en.md` | The rules as a table in English, with the ship-specific calibration values (Supplementary Table S1 of the article) |
+| `docs/rules_table_en.md` | The rules as a table in English, with measurement-calibration values; actual lightweight and deadweight particulars are omitted |
 | `docs/screening_guideline_ko.md`, `docs/criteria_catalogue_ko.csv` | Working guideline and catalogue of criteria with the number of flagged cells per criterion (in Korean) |
 
 Ships are denoted A to L. Ships A to G belong to the first building series and ships H to L to the second.
@@ -52,6 +52,8 @@ The synthetic record is generated from formulas and random noise. It is not a me
 The code expects one CSV file per ship in `dataset/`, named `{ship}.csv`, with a `UTC` column (`YYYY-MM-DD HH:MM:SS`) and the 43 columns named in the rule file. It reads the rules from `rules/`, and writes the screened record and the flags to `dataset_baseline/` and summaries to `results/outlier_baseline/`. Run it from the repository root. Thresholds are changed in the rule file. Ship-specific entries of the rule file are keyed by ship name. The code uses PyTorch (CUDA if available), pandas, NumPy, and PyYAML, and the plotting script uses Matplotlib.
 
 ## Data
+
+Actual vessel capacities, lightweight, deadweight maxima and design draught particulars are not distributed. Numeric screening thresholds are decision limits, not a table of vessel particulars. Calibrated mass limits are computed locally from the input records; those outputs must not be added to this public repository.
 
 The measurement records are not part of this repository. They are proprietary to the ship operator and were provided through Korean Register; the records and the data derived from them can be shared only with the permission of the ship operator and Korean Register.
 

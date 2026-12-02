@@ -37,24 +37,24 @@
 | Row flag | SPEED(SOG), position | berthed: 90 % of a 60-min window at SOG ≤ 0.5 kn and displacement ≤ 100 m | — | — | minutes |
 | Normalisation | WIND ANGLE(T), mwd | reduced modulo 360°, not flagged | — | — | — |
 
-Lightweight medians 63,002.9 t (seven ships) and 63,844.9 t (five ships); α = 0.9989–1.0002 on eleven ships (9.9999 on one before its torque scale was corrected by a factor of ten). Rules deferred for lack of an external grid: sea-water temperature against OISST, water depth against ETOPO. No rule: UTC, VESSELCODE, ShipName, DGPS EW/NS, ME SHAFT THRUST, u10, v10.
+α = 0.9989–1.0002 on eleven ships (9.9999 on one before its torque scale was corrected by a factor of ten). Rules deferred for lack of an external grid: sea-water temperature against OISST, water depth against ETOPO. No rule: UTC, VESSELCODE, ShipName, DGPS EW/NS, ME SHAFT THRUST, u10, v10.
 
 Ship-specific calibration values (continuation of Table S1):
 
-| Ship |   Forward spike (m) |   Aft spike (m) |   Power factor α |   Lightweight (t) |   Deadweight upper limit (t) |
-|:--------------|--------------------:|----------------:|-----------------:|------------------:|-----------------------------:|
-| A |            2.506748 |        0.793000 |         1.000019 |         63002.906 |                   232606.094 |
-| B |            2.454356 |        0.749000 |         0.999418 |         63002.906 |                   218061.094 |
-| C |            2.497160 |        0.788000 |         1.000245 |         63002.906 |                   232606.094 |
-| D |            2.700671 |        0.807000 |         0.999642 |         63002.906 |                   232606.500 |
-| E |            2.766000 |        0.635712 |         0.998892 |         63002.906 |                   232606.094 |
-| F |            2.377000 |        0.774000 |         0.999498 |         63002.906 |                   232606.094 |
-| G |            2.242001 |        0.758000 |         0.999904 |         63002.906 |                   212800.297 |
-| H |            2.676078 |        0.905000 |         0.999987 |         63844.906 |                   229015.094 |
-| I |            2.595000 |        0.797999 |         0.999995 |         63844.906 |                   228379.594 |
-| J |            2.523001 |        0.729000 |         0.999972 |         63844.906 |                   228379.594 |
-| K |            2.435887 |        0.831000 |         0.999990 |         63844.906 |                   228379.594 |
-| L |            2.443429 |        0.776000 |         0.999983 |         63844.906 |                   228379.594 |
+| Ship |   Forward spike (m) |   Aft spike (m) |   Power factor α |
+|:--------------|--------------------:|----------------:|-----------------:|
+| A |            2.506748 |        0.793000 |         1.000019 |
+| B |            2.454356 |        0.749000 |         0.999418 |
+| C |            2.497160 |        0.788000 |         1.000245 |
+| D |            2.700671 |        0.807000 |         0.999642 |
+| E |            2.766000 |        0.635712 |         0.998892 |
+| F |            2.377000 |        0.774000 |         0.999498 |
+| G |            2.242001 |        0.758000 |         0.999904 |
+| H |            2.676078 |        0.905000 |         0.999987 |
+| I |            2.595000 |        0.797999 |         0.999995 |
+| J |            2.523001 |        0.729000 |         0.999972 |
+| K |            2.435887 |        0.831000 |         0.999990 |
+| L |            2.443429 |        0.776000 |         0.999983 |
 
 | Ship | Sensor trim lower (m)   | Sensor trim upper (m)   | Noon trim lower (m)   | Noon trim upper (m)   |
 |:--------------|:------------------------|:------------------------|:----------------------|:----------------------|
@@ -71,6 +71,6 @@ Ship-specific calibration values (continuation of Table S1):
 | K | -15.587                 | 7.1905                  | -5.5                  | 3.825                 |
 | L | -7.654                  | 8.3305                  | —                     | —                     |
 
-A dash means that the tail-gap criterion found no cutoff on that side. The displacement limits are the listed lightweight plus 60,000 t and plus the deadweight upper limit. The lightweight tolerance is 8% of the median (greater than 5,000 t for every ship). The listed power factors are after correction of the torque of ship K by a factor of ten; the historical factor near ten preceded that correction. The heading-freezing guard disables the rule in months with fewer than 10% non-integer readings. The position-freezing check uses pairs of fixes 120 to 125 elapsed minutes apart.
+A dash means that the tail-gap criterion found no cutoff on that side. The displacement limits are the per-ship lightweight, estimated from the records, plus 60,000 t and plus the per-ship deadweight upper limit. The lightweight tolerance is the larger of 5,000 t and 8% of the per-ship median. The listed power factors are after correction of the torque of ship K by a factor of ten; the historical factor near ten preceded that correction. The heading-freezing guard disables the rule in months with fewer than 10% non-integer readings. The position-freezing check uses pairs of fixes 120 to 125 elapsed minutes apart.
 
 For ship J, raw monthly fuel–power medians were checked using the rule's underway, power, and fuel admissibility conditions, before its daily minimum-sample requirement. Relative to the fleet reference of Fig. 5(a) in the article, the medians range from 1.81 to 1.96 in 27 observed months between August 2020 and December 2022. April–May 2022 and January 2023 have no eligible readings; February 2023 has only 13 (relative median 1.95), and March has 527 (relative median 0.96). These data establish a prolonged ratio anomaly and place its end between February and March 2023.

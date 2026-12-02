@@ -68,8 +68,8 @@
 | `MID(S) DRAFT` | O | 선박중앙부 우현 흘수 | m | 5.5m ~ 16.65m 범위를 벗어나는 값 | — | — | **[확정]** MID(P)와 동일 |
 | `TRIM` | O | 선박 트림 | m | **[확정]** 선박별 값 분포에서 상·하위 1% tail을 정렬 → 인접값 gap≥1.0m이면 gap 바깥 극단 클러스터를 이상치로, cutoff=(극단측+정상측)/2. Trim Noon도 동일 | — | — | — |
 | `DISPLACEMENT` | △ | 배수량 | m^3 | 선박별 제원 기반: DISPLACEMENTmin = LIGHTSHIP, DISPLACEMENTmax = LIGHTSHIP + 공식DWT 범위를 벗어나는 값 → 이상치 | — | — | — |
-| `DEADWEIGHT` | △ | 재화중량 | Ton | 선박별 제원 기반: Ship A계열 0~232,606t, Ship H계열 0~229,039t 범위를 벗어나는 값 → 이상치 | — | — | — |
-| `FORE DRAFT Noon` | O | 선수 흘수 (Noon) | m | 0m 이하 또는 16.55m 초과 → 이상치 (23K급 공개 최대흘수 약 16.52m + 0.03m 허용오차) | — | — | 24시간 동안 Δ = 0 → 정상 (Noon Report 특성) |
+| `DEADWEIGHT` | △ | 재화중량 | Ton | 선박별 제원 기반: 각 선박의 로컬 자료로 산정한 범위를 벗어나는 값 → 이상치 | — | — | — |
+| `FORE DRAFT Noon` | O | 선수 흘수 (Noon) | m | 0m 이하 또는 16.55m 초과 → 이상치 (공개 규칙의 판별 임계값) | — | — | 24시간 동안 Δ = 0 → 정상 (Noon Report 특성) |
 | `AFT DRAFT Noon` | O | 선미 흘수 (Noon) | m | 0m 이하 또는 16.55m 초과 → 이상치 | — | — | 24시간 동안 Δ = 0 → 정상 (Noon Report 특성) |
 | `Trim Noon` | O | 선박 트림 (Noon) | m | TRIM 이상치 기준(분포 기반 gap cutoff)과 동일 적용 | — | — | 24시간 동안 Δ = 0 → 정상 (Noon Report 특성) |
 
@@ -167,7 +167,7 @@
 
 ### 3.5 외부 데이터 의존 (현재 레포 기준)
 - `SEA WATER TEMP` ↔ OISST, `WATER DEPTH-M` ↔ ETOPO: **이 저장소에 매칭 코드 없음** → 외부 격자 준비 전까지는 **정적/동적/프리징 규칙만** 적용. OISST·ETOPO 규칙은 “보류(외부의존)”.
-- `DISPLACEMENT`/`DEADWEIGHT`: 공식 DWT 상한은 데이터 max와 일치(Ship A 232,606 t, Ship H ≈229,039 t). LIGHTSHIP은 제원표 대신 **선박별 (DISPLACEMENT−DEADWEIGHT) 중앙값**으로 추정 가능(Ship A·Ship C ≈63,003 t, Ship H ≈63,845 t).
+- `DISPLACEMENT`/`DEADWEIGHT`: 질량 관련 교정값은 사용자의 로컬 자료에서 추정하며 실제 선박 제원은 배포하지 않는다.
 
 ### 3.6 Importance
 - reference 표의 O/△/X는 `dataset/kr_parameter_explanation.csv`의 Importance와 **동일** (추가된 정박 판정·관계식 행만 kr에 없음).
@@ -234,9 +234,9 @@
 | 항목 | 확정 |
 |------|------|
 | 정의 | `LW = DISPLACEMENT − DEADWEIGHT` |
-| 선박별 정상 | LW 중앙값이 거의 상수(Ship A≈63,003 t, Ship H≈63,845 t), corr(Disp,DWT)≈0.998 |
+| 선박별 정상 | 로컬 자료의 경하중량 추정 안정성을 확인한다 |
 | 이상치 | 양쪽 non-null일 때 \|LW − median_LW(vessel)\| > **max(5,000 t, 0.08×\|median_LW\|)** → 관계 이상치 (양쪽 셀 또는 해당 시각 플래그) |
-| DWT 정적 상한 | Ship A계열 >232,606 t, Ship H계열 >229,039 t (가이드 수치 유지; 실측 max와 일치) |
+| DWT 정적 상한 | 로컬 자료에서 추정한다 |
 
 ### 5.7 ME POWER ↔ RPM ↔ TORQUE
 

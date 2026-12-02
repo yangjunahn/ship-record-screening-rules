@@ -43,7 +43,7 @@ static:
   "SPEED(SOG)":       {lo: 0.0,     hi: 27.0}
   "SPEED(STW)":       {lo: -5.0,    hi: 25.5}   # 운항 중 음의 STW 는 static_underway(V04), STW-SOG 차는 relation(V05)
   "FWD DRAFT":        {lo: 2.0, lo_strict: true, hi: 17.9, hi_strict: true}   # v1.3 V06: 센서 레일 2.0 / 17.92 (second building series 14.5 는 static_vessel)
-  "AFT DRAFT":        {lo: 6.0, hi: 17.0}                        # v1.3 V07: 척도 흘수 16.52 + 동적 여유
+  "AFT DRAFT":        {lo: 6.0, hi: 17.0}                        # v1.3 V07: 판별용 상한
   "MID(P) DRAFT":     {lo: 5.5,     hi: 16.65}
   "MID(S) DRAFT":     {lo: 5.5,     hi: 16.65}
   "FORE DRAFT Noon":  {lo: 5.0,     hi: 16.55}                   # v1.3 V08: 0 뿐 아니라 5 m 미만 양수도 비물리

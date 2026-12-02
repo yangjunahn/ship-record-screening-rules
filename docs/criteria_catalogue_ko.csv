@@ -66,7 +66,7 @@ V03,보완 기준,static,ME RPM,visual_V03,x < −5 rpm 이면서 SOG ≥ 5 kn 3
 V04,보완 기준,static,SPEED(STW),visual_V04,x < −1 kn 이면서 SOG ≥ 5 kn,0,168,채택: 운항 중 하한 −1 kn — 전진 운항 중 음의 대수속도 = 부호 오류
 V05,보완 기준,relation,SPEED(STW),visual_V05,"|STW − SOG| > 6 kn 이면서 SOG ≥ 5 kn, 30분 이상",0,3127,채택: 두 속도 관계 — 해류로 설명되지 않는 대수·대지속도 차
 V06,보완 기준,static,FWD DRAFT,visual_V06,"x ≤ 2.0 m 또는 x ≥ 17.9 m, (Ship L 계열) x ≥ 14.5 m",0,5242,"채택: 공통 경계 2.0/17.9 m, 시리즈 경계 14.5 m — 7척 최대 17.92, 5척 최대 14.5, 하한 2.0 이 일치 = 센서 출력 포화(레일)"
-V07,보완 기준,static,AFT DRAFT,visual_V07,x > 17.0 m,0,10,채택: 상한 17.0 m — 척도 흘수 16.52 m + 동적 여유 0.5 m 초과
+V07,보완 기준,static,AFT DRAFT,visual_V07,x > 17.0 m,0,10,채택: 상한 17.0 m — 판별용 상한
 V08,보완 기준,static,AFT DRAFT Noon / FORE DRAFT Noon,visual_V08,0 < AFT Noon < 8 m 또는 0 < FORE Noon < 5 m,0,23299,채택: 선미 8 m / 선수 5 m — 1.0·3.0·8.3 m 같은 비물리 양수가 초기 기준(0 이하만)을 통과
 V09,보완 기준,static,DEADWEIGHT,visual_V09,"x < 60,000 t",0,84132,"채택: 하한 60,000 t — 밸러스트 상태 재화중량도 6만 t 이상; 1~5만 t 은 적하계산기 오류"
 V10,보완 기준,static,DISPLACEMENT,visual_V10,"x < LIGHTSHIP + 60,000",0,249793,"채택: 경하중량 + 60,000 t — 경하중량에 붙은 배수량 = 재화중량 0; 초기 하한(= LIGHTSHIP)은 등호 통과"
